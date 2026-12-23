@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema Solar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sistema solar em 3D: posições reais dos planetas, anos proporcionais, cada astro girando no próprio eixo.">
+<meta name="theme-color" content="#030408">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffb23e'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='7' fill='none' stroke='%239aa7c7' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="ceu" aria-label="Sistema solar em 3D. Arraste para girar, role para aproximar, toque num astro para ver a ficha."></canvas>
+<div id="nomes" aria-hidden="true"></div>
+
+<header class="titulo">
+  <h1>Sistema Solar</h1>
+  <p id="data">carregando</p>
+</header>
+
+<aside id="ficha" hidden>
+  <button id="fechar" type="button" aria-label="Voltar à visão geral">&#215;</button>
+  <img id="ficha-foto" alt="" width="88" height="88">
+  <h2 id="ficha-nome"></h2>
+  <p id="ficha-resumo"></p>
+  <dl id="ficha-dados"></dl>
+</aside>
+
+<div class="rodape">
+  <nav id="astros" aria-label="Astros"></nav>
+  <div class="controles">
+    <button id="pausa" type="button">Pausar</button>
+    <input id="velocidade" type="range" min="0" max="100" value="44" aria-label="Velocidade do tempo">
+    <output id="escala" for="velocidade">1 s = 12 dias</output>
+    <button id="hoje" type="button">Hoje</button>
+    <button id="orbitas" type="button" aria-pressed="true">Órbitas</button>
+  </div>
+  <p class="nota">Anos em proporção real, giro comprimido, tamanhos fora de escala. Texturas: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0).</p>
+</div>
+
+<p id="aviso" role="alert" hidden></p>
+
+<script>
+  if (location.protocol === 'file:') {
+    var a = document.getElementById('aviso');
+    a.textContent = 'O 3D não abre direto do arquivo. No VS Code, clique com o botão direito no index.html e escolha "Open with Live Server".';
+    a.hidden = false;
+  }
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
