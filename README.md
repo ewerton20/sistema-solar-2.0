@@ -14,6 +14,10 @@ Tamanhos e distâncias fora de escala.
 
 Abra com um servidor local (no VS Code: extensão Live Server). Abrindo o arquivo direto, o 3D não carrega.
 
+## Assinatura
+
+O site abre uma caixinha com o contato de quem fez (`feito-por-ewerton.js`); o OK fecha e o botão do rodapé abre de novo.
+
 ## Créditos
 
 - Texturas: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0, reduzidas e ajustadas. Nuvens geradas para este projeto.

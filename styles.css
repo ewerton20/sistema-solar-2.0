@@ -271,6 +271,17 @@ button:hover {
   color: inherit;
 }
 
+/* botão da assinatura com cara de link */
+.nota button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+}
+
 #aviso {
   position: fixed;
   left: 50%;
